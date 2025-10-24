@@ -17,7 +17,7 @@ public class Cavallo extends Thread {
     }
 
     public void run() {
-        System.out.println("Cavallo" + this.name + "comincia il suo galoppo.");
+        System.out.println("Cavallo " + this.name + " comincia il suo galoppo.");
 
         for(int i = 1; i <= 10; ++i) {
             try {
@@ -26,7 +26,7 @@ public class Cavallo extends Thread {
                 throw new RuntimeException(e);
             }
 
-            System.out.println(this.name + "cavalca - passo " + i);
+            System.out.println(this.name + " cavalca - passo " + i);
         }
         if(Main.getPrimo().equals("")){
             Main.setPrimo(this.name);

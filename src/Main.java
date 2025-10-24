@@ -1,8 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     static String primo="";
     public static void main(String[] args) {
@@ -23,10 +22,16 @@ public class Main {
         for (Cavallo c: listaCavallo) {
             c.start();
         }
-        for (Cavallo c: listaCavallo) {
-
+        for (Cavallo c: listaCavallo){
+            try{
+                c.join();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         }
+        System.out.println("Il primo cavallo è " + primo);
     }
+ 
 
     public static String getPrimo() {
         return primo;
